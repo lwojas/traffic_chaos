@@ -4,6 +4,7 @@
   "simulation": {
     "tickRate": 30,
     "speeds": [1, 2, 4],
+    "arrivals": { "shape": 4 },
     "incidents": { "enabled": true, "duration": 15 },
     "gridlock": { "fullSeconds": 6 },
     "scoring": { "perVehicle": 10 },

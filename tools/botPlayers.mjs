@@ -10,6 +10,18 @@ const read = (p) => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.
 export const gameConfig = read("game-config.json");
 export const loadLevel = (file) => read(`levels/${file}`);
 
+// The signal phases a bot cycles through: the level's authored bot phases, else one phase per
+// axis on grid maps (the classic fixed-time plan), else one group at a time. Only groups some
+// route passes through: on big maps most junction arms carry no traffic.
+export function defaultPhases(level, meta) {
+  if (meta?.botPhases) return meta.botPhases;
+  const used = new Set(level.routes.flatMap((r) => r.steps));
+  const groupOf = Object.fromEntries(level.junctions.flatMap((j) => j.movements.map((m) => [m.id, m.signalGroup])));
+  const groups = level.signalGroups.map((g) => g.id).filter((id) => Object.entries(groupOf).some(([m, g]) => g === id && used.has(m)));
+  if (groups.every((g) => /_(ns|ew)_/.test(g))) return ["_ns_", "_ew_"].map((a) => groups.filter((g) => g.includes(a))).filter((p) => p.length);
+  return groups.map((g) => [g]);
+}
+
 const GAP = 3.5; // seconds all-red between phases (yellow 2s + clearance)
 
 export function makeBot(kind, phases, opts = {}) {

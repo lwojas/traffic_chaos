@@ -5,9 +5,14 @@ import { nextRandom } from "../../traffic/util/rng.js";
 import { demandAt } from "../../traffic/util/demand.js";
 
 // Step 1: demand. Each input gate follows its demand curve and turns it into
-// arrivals (an inhomogeneous Poisson process driven by the gate's own seeded
-// stream). Arrivals join the gate's finite queue; if it is full they overflow.
-// Nothing here touches the road network.
+// arrivals, driven by the gate's own seeded stream. Arrivals join the gate's
+// finite queue; if it is full they overflow. Nothing here touches the road network.
+//
+// The gap between arrivals is Erlang-distributed with `arrivals.shape` k (in
+// units of the demand integral): k = 1 is a Poisson process (pure chance), and a
+// higher k spaces cars more evenly (coefficient of variation 1/sqrt(k)). The
+// average rate is the curve either way; k only limits bursts, so a player loses
+// to decisions rather than to an unlucky clump of arrivals.
 export class TrafficDemandSystem extends System {
   constructor() {
     super();
@@ -21,7 +26,10 @@ export class TrafficDemandSystem extends System {
   }
 
   interval(gate) {
-    return -Math.log(1 - nextRandom(gate.rng)); // Exp(1) in demand-integral units
+    const k = this.sim.arrivals.shape;
+    let sum = 0;
+    for (let i = 0; i < k; i++) sum -= Math.log(1 - nextRandom(gate.rng));
+    return sum / k; // Erlang(k), mean 1 in demand-integral units
   }
 
   update(dt) {

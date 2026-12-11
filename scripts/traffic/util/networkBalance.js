@@ -8,7 +8,10 @@
 //
 // Demand is split across exits by each gate's route weights. An exit's capacity
 // is its `outflowPerMinute`, or a nominal one-lane rate when it is uncapped.
-export const NOMINAL_EXIT_RATE = 0.4; // vehicles per second through an uncapped exit lane
+// This is a quick static check: it ignores signal sharing, merges and queue room.
+// For "can good play survive this level indefinitely?" use the measured probe
+// (tools/capacity.mjs, tools/capacityProbe.mjs).
+export const NOMINAL_EXIT_RATE = 0.93; // vehicles per second: one uncapped exit lane fed by a permanent green (measured, ~56/min)
 
 const peakRate = (curve) => Math.max(...curve.map((p) => p.rate));
 

@@ -257,6 +257,8 @@ export function validateLevel(level, options = {}) {
   for (const key of ["min", "max", "calm", "jam", "riseGain", "fallGain", "fallSeconds"]) optNum(`multiplier.${key}`, level.multiplier?.[key]);
   if (level.pressure?.riskBands !== undefined && !(Array.isArray(level.pressure.riskBands) && level.pressure.riskBands.every(isNum))) err("pressure.riskBands", "must be an array of numbers");
   if (isObject(level.interventions)) for (const [id, cfg] of Object.entries(level.interventions)) for (const [k, v] of Object.entries(cfg ?? {})) optNum(`interventions.${id}.${k}`, v);
+  if (level.arrivals !== undefined && !isObject(level.arrivals)) err("arrivals", "must be an object");
+  if (level.arrivals?.shape !== undefined && !(Number.isInteger(level.arrivals.shape) && level.arrivals.shape >= 1)) err("arrivals.shape", "must be an integer >= 1");
   optNum("diversions.slots", level.diversions?.slots);
   optNum("diversions.cooldown", level.diversions?.cooldown);
   optNum("goal.surviveSeconds", level.goal?.surviveSeconds, 1);

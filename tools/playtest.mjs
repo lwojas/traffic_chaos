@@ -2,18 +2,12 @@
 // Plays a level with several bot strategies and prints how each run ended.
 import { networkBalance } from "../scripts/traffic/util/networkBalance.js";
 import { META } from "./levelMeta.mjs";
-import { play, makeBot, withTow, withDivert, loadLevel } from "./botPlayers.mjs";
+import { play, makeBot, withTow, withDivert, loadLevel, defaultPhases } from "./botPlayers.mjs";
 
 const file = process.argv[2] ?? "first-junction.json";
 const seeds = Number(process.argv[3] ?? 4);
 const level = loadLevel(file);
-// Only groups some route passes through: on big maps most junction arms carry no traffic
-const usedMoves = new Set(level.routes.flatMap((r) => r.steps));
-const groupOf = Object.fromEntries(level.junctions.flatMap((j) => j.movements.map((m) => [m.id, m.signalGroup])));
-const groups = level.signalGroups.map((g) => g.id).filter((id) => Object.entries(groupOf).some(([m, g]) => g === id && usedMoves.has(m)));
-// Grid maps: one phase per axis (the classic fixed-time plan); otherwise one group at a time
-const axisPhases = (ids) => (ids.every((g) => /_(ns|ew)_/.test(g)) ? ["_ns_", "_ew_"].map((a) => ids.filter((g) => g.includes(a))).filter((p) => p.length) : ids.map((g) => [g]));
-const phases = process.env.PHASES ? JSON.parse(process.env.PHASES) : META[level.id]?.botPhases ?? axisPhases(groups);
+const phases = process.env.PHASES ? JSON.parse(process.env.PHASES) : defaultPhases(level, META[level.id]);
 
 const bots = {
   idle: () => makeBot("idle", phases),

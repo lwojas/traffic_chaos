@@ -19,6 +19,7 @@ export class SimulationComponent {
     this.vehicleMix = data.vehicleMix; // [{ typeId, weight }]
     this.vehicleTypes = data.vehicleTypes;
     this.demandCurves = data.demandCurves; // { id: [{ time, rate }] }
+    this.arrivals = data.arrivals ?? { shape: 1 }; // { shape }: 1 = Poisson arrivals, higher = more evenly spaced
     this.demandScale = data.demandScale ?? 1; // global multiplier (tests, difficulty)
     this.incidents = data.incidents; // { enabled, duration }
     this.gridlock = data.gridlock; // { fullSeconds }

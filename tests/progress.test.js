@@ -115,15 +115,14 @@ test("the teaching level: 2 inputs, one junction, a straight and a right-turn la
 const firstMap = shipped[0];
 const botPhases = META[firstMap.id].botPhases;
 
-test("first level pacing: the first map is under constant pressure, doing nothing fails fastest, bots (weaker than a human) last a few minutes", () => {
-  const seeds = [1, 2, 3];
-  const avg = (make) => seeds.map((seed) => play(firstMap, make(), { seed }).time).reduce((a, b) => a + b, 0) / seeds.length;
-  const idle = avg(() => makeBot("idle", botPhases));
-  const careful = avg(() => makeBot("greedy", botPhases));
-  const charger = avg(() => makeBot("charger", botPhases));
-  assert.ok(idle < 180, `idle ends before 3 min (${idle.toFixed(0)}s)`);
-  assert.ok(careful > 120 && charger > 120, `sensible bots outlast idle play (${careful.toFixed(0)}s, ${charger.toFixed(0)}s)`);
-  assert.ok(careful > idle);
+test("first level pacing: doing nothing fails well before the goal; sensible signal play survives the whole shift", () => {
+  const seeds = [1, 2];
+  const runs = (make) => seeds.map((seed) => play(firstMap, make(), { seed }));
+  const idle = runs(() => makeBot("idle", botPhases));
+  const careful = runs(() => makeBot("fixed", botPhases, { cycle: 14 }));
+  const goal = firstMap.goal.surviveSeconds;
+  for (const r of idle) assert.ok(r.status === "gridlock" && r.time < goal / 2, `idle gridlocks before half the shift (${r.time.toFixed(0)}s)`);
+  for (const r of careful) assert.equal(r.status, "complete", "good play can last: the level never becomes impossible");
 });
 
 test("the first map is physically large, with a single exit, and every level is tuned by gate data", () => {
@@ -132,7 +131,6 @@ test("the first map is physically large, with a single exit, and every level is 
   assert.equal(firstMap.inputGates.length, 4);
   assert.equal(firstMap.outputGates.length, 1);
   assert.ok(firstMap.outputGates.every((g) => !g.outflowPerMinute), "the first exit is instant: cars vanish at the gate, no discharge cap");
-  assert.ok(networkBalance(firstMap).pressure > 0.8, "the first map is pressured from the start: waiting does not win");
 });
 
 test("the first map escalates: demand climbs steeply, the gridlock window is short, and roadworks close links mid-shift", () => {
@@ -150,7 +148,7 @@ test("level difficulty rises with the entry/exit ratio on the same network", () 
   assert.deepEqual(a.junctions, c.junctions, "identical junctions");
   const p = [a, b, c].map((l) => networkBalance(l).pressure);
   assert.ok(p[0] < p[1] && p[1] < p[2], `pressure rises ${p.map((x) => x.toFixed(2))}`);
-  assert.ok(p[0] < 0.8 && p[2] > 0.9);
+  assert.ok(p[2] < 1, "even the hardest is solvable: its exits can discharge peak demand");
 });
 
 test("network balance reports pressure from demand, exits and their capacity", () => {

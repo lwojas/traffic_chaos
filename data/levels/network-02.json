@@ -21,23 +21,23 @@
     "shift": [
       {
         "time": 0,
-        "rate": 0.06
+        "rate": 0.112
       },
       {
         "time": 90,
-        "rate": 0.1
+        "rate": 0.186
       },
       {
         "time": 240,
-        "rate": 0.14
+        "rate": 0.26
       },
       {
         "time": 420,
-        "rate": 0.18
+        "rate": 0.335
       },
       {
         "time": 600,
-        "rate": 0.22
+        "rate": 0.409
       }
     ]
   },
@@ -2563,11 +2563,11 @@
     },
     "silver": {
       "time": 540,
-      "score": 25000
+      "score": 34000
     },
     "gold": {
       "time": 900,
-      "score": 45000,
+      "score": 62000,
       "maxIncidents": 4
     }
   },

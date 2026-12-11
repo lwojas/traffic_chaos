@@ -21,7 +21,7 @@ const VARIANTS = {
   start: { cols: 2, rows: 2, id: "first_junction", name: "Mill Town", file: "first-junction.json", dx: 1100, entries: ["W1", "N2", "W2", "E2"], exits: ["S2"], lefts: true },
 };
 // One network, three levels: only the entry set changes. Exits are always the south edge, so each extra entry is pure added demand.
-const CITY = { cols: 3, rows: 2, dx: 1000, exits: ["S1", "S2", "S3"] };
+const CITY = { cols: 3, rows: 2, dx: 1000, exits: ["S1", "S2", "S3"], lefts: true };
 VARIANTS.balanced = { ...CITY, id: "city_balanced", name: "Harbour Street", file: "city-balanced.json", entries: ["W1", "N1", "N3"] };
 VARIANTS.rush = { ...CITY, id: "city_rush", name: "Rush Hour", file: "city-rush.json", entries: ["W1", "W2", "N1", "N3"] };
 VARIANTS.crunch = { ...CITY, id: "city_crunch", name: "The Crunch", file: "city-crunch.json", entries: ["W1", "W2", "N1", "N2", "N3"] };

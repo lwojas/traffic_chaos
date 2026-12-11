@@ -66,6 +66,7 @@ export class TrafficSession {
           vehicleMix: mix.map(([typeId, weight]) => ({ typeId, weight })),
           vehicleTypes: structuredClone(gameConfig.vehicleTypes), // sessions must not mutate shared config
           demandCurves: structuredClone(level.demandCurves),
+          arrivals: { shape: 1, ...rules.arrivals, ...level.arrivals },
           incidents: { ...rules.incidents, ...level.incidents },
           gridlock: { ...rules.gridlock, ...level.gridlock },
           scoring: { ...rules.scoring, ...level.scoring },

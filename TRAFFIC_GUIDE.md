@@ -6,6 +6,7 @@ Read this before changing anything under `scripts/traffic/`, `scripts/system/tra
 
 1. **The player causes failure.** Vehicles are simple agents. Do not add conflict avoidance, junction reservations, rerouting the vehicle chooses itself (round queues, jams or incidents), or anything that makes bad signal choices safe. The one exception is a **player-set diversion** (`DiversionSystem`): the network rewrites paths round a closed movement by road length only, never by congestion, so a detour can still jam. If you add driver behaviour, ask: does this stop the player's mistake from having consequences? If so, it does not belong.
 2. **Failure is capacity collapse**, not money. A full input queue for `gridlock.fullSeconds` ends the level. Cash is a tool for recovering, never a way to lose.
+9. **Every level is solvable under good play.** Peak demand stays below the network's measured sustainable capacity (`tools/capacity.mjs`; `tests/capacity.test.js` enforces <= 95% and that a fixed-time plan survives the held peak). Difficulty is the margin between demand and capacity, never a demand curve that outgrows the network. Do not add adaptive demand ("congestion high -> spawn less"): the finite input queues already make a struggling network back up, and a sustainable level always has a way back.
 6. **Exits pay, congestion sets the multiplier, and there is one reward system.** A vehicle reaching an exit gate is the only thing that earns: `scoring.perVehicle` points and `economy.cashPerVehicle` cash, each times the current multiplier (`OutputGateSystem`). The multiplier (`MultiplierSystem`) follows congestion and nothing else. Never pay over time, per queue, for holding or releasing traffic, or for gridlock, and do not add a second multiplier, combo, or hidden meter. Holding a queue is a normal tactical choice with its own natural cost (congestion, incident risk), never a mechanic with its own bonus.
 7. **A low multiplier is not failure.** It floors at `multiplier.min`; only gridlock ends a level. Keep the multiplier (performance), congestion (pressure on the network) and gridlock (failure) as separate values.
 8. **Interventions edit state, not cars.** The tow truck shortens an obstacle timer. Do not give vehicles new behaviour to support an intervention.
@@ -25,7 +26,7 @@ Read this before changing anything under `scripts/traffic/`, `scripts/system/tra
 | Components (data only) | `scripts/components/traffic/`, registered in `index.js` |
 | Systems | `scripts/system/traffic/` |
 | Streams, congestion, multiplier, rewards, tow, ratings, unlocks | `system/traffic/StreamSystem.js` (congestion), `MultiplierSystem.js`, `OutputGateSystem.js` (rewards), `InterventionSystem.js`, `ShiftSystem.js`, `util/multiplierMath.js`, `util/pressureMath.js`, `progress/` |
-| Level-design diagnostic (not used by the simulation) | `util/networkBalance.js` |
+| Level-design diagnostics (not used by the simulation) | `util/networkBalance.js` (quick static check), `tools/capacityProbe.mjs` + `tools/capacity.mjs` (measured sustainable capacity) |
 | Phaser view, world-space UI, debug overlay | `scripts/traffic/presentation/` |
 | Camera, minimap maths, HUD read model, control layout (pure, no Phaser/DOM) | `scripts/traffic/view/` |
 | Player HUD, input routing, debug panel (DOM) | `scripts/traffic/ui/` |
@@ -35,7 +36,7 @@ Read this before changing anything under `scripts/traffic/`, `scripts/system/tra
 
 Defined in `TrafficSession`'s constructor. Each step only reads what earlier steps produced:
 
-1. `TrafficDemandSystem`: demand curve -> arrivals into input queues (or overflow)
+1. `TrafficDemandSystem`: demand curve -> arrivals into input queues (or overflow). Gaps are Erlang(`arrivals.shape`) in demand-integral units: 1 = Poisson, the default 4 spaces cars more evenly (same average rate, fewer bursts)
 2. `VehicleSpawnSystem`: queue heads enter their lane if there is room
 3. `TrafficSignalSystem`: player commands -> signal group states
 4. `InterventionSystem`: `intervention.*` commands (tow truck): spend cash, edit obstacle timers
@@ -101,7 +102,14 @@ Difficulty is a data lever, never keyed on a level id. A level states, per gate:
 - outputs: `outflowPerMinute` (discharge capacity: a downstream bottleneck). Omitted means unlimited.
 - one-way arms are fine: an arm only needs the lanes a route uses.
 
-More entries than exits is pressure, but not a formula: road capacity, signals and demand curves still decide the outcome. `util/networkBalance.js` (`networkBalance(level)`) reports peak demand against exit discharge (pressure < 0.5 forgiving, 0.5-0.8 balanced, 0.8-1.1 pressured, > 1.1 severe) and the worst exit. It is a design aid used by `tools/playtest.mjs` and tests, never by the simulation. `city_balanced`/`city_rush`/`city_crunch` are one network with 3, 4 and 5 entries and 3 exits.
+More entries than exits is pressure, but not a formula: road capacity, signals and demand curves still decide the outcome. `util/networkBalance.js` (`networkBalance(level)`) reports peak demand against exit discharge (pressure < 0.5 forgiving, 0.5-0.8 balanced, 0.8-1.1 pressured, > 1.1 severe) and the worst exit. It is a quick static check (an uncapped exit lane counts as ~56/min, measured) that ignores signal sharing, merges and queue room. `city_balanced`/`city_rush`/`city_crunch` are one network with 3, 4 and 5 entries and 3 exits.
+
+**Sustainable capacity.** `node tools/capacity.mjs [levelFile ...]` (default: every shipped level, ~10 s each) measures, with the real simulation and bots:
+- capacity: every entry flooded, gridlock and scheduled obstacles off, the best exit rate any bot sustains (a lower bound: a good human does a little better);
+- utilisation = peak demand / capacity, and each entry's peak demand against its share of the flooded run;
+- peak held: demand fixed at its peak with gridlock on; which bots survive 10 min (this also checks entry queue room and the per-entry split);
+- each scheduled obstacle: capacity while it is in place, the backlog it builds and how long that takes to drain.
+Status OVER (> 100%: unavoidable failure), TIGHT (> 95% or no bot survives the held peak) or SOLVABLE. Tune by utilisation: about 0.6-0.7 easy, 0.75 medium, 0.85-0.9 hard, 0.93-0.95 extreme. Shipped peaks: Mill Town 70%, Harbour Street 75%, Rush Hour 85%, The Crunch 93%, Connected Junctions 80%, City Grid 85%, Turning Traffic 80% (88% failed the held peak: its 12-car entry queues cannot hold a long cycle's arrivals). To retune, scale a level's `demandCurves` in `tools/levelMeta.mjs` by target x capacity / peak and regenerate. Sustainable needs both enough throughput and enough queue room for one red phase at peak, which is the skill trade-off: long cycles waste less on yellows but overflow small queues.
 
 ## Concepts
 
@@ -120,7 +128,7 @@ More entries than exits is pressure, but not a formula: road capacity, signals a
 - **New HUD element**: add a widget in `ui/hud/`, construct it in `GameHud.bind`, feed it from `HudReadModel` (which reads stats/components). Take styling from `theme.js`.
 - **New debug layer**: add it to `DEBUG_LAYERS` in `TrafficDebugView.js`.
 - **New world-space UI**: lives in the Phaser world layer (so it moves with the camera), placed in world coordinates, hit-tested through the `pick/setHover/activate` interface that `ViewportInput` calls. Do not position it from screen coordinates.
-- **Pacing/balance**: `node tools/playtest.mjs [levelFile] [seeds]` plays a level with bots (idle, reckless, fixed-cycle, greedy, charger, +tow) and prints the network balance, how each run ended, score, cash, exits, incidents and the multiplier (avg/peak). `PHASES='[["sg_a"],["sg_b"]]'` sets which groups a bot opens together. Target for the first level: idle ends under about 7 min, sensible play lasts 9-12 min. Bots are not humans: confirm by hand.
+- **Pacing/balance**: `node tools/playtest.mjs [levelFile] [seeds]` plays a level with bots (idle, reckless, fixed-cycle, greedy, charger, +tow) and prints the network balance, how each run ended, score, cash, exits, incidents and the multiplier (avg/peak). `PHASES='[["sg_a"],["sg_b"]]'` sets which groups a bot opens together. Target for every level: idle and reckless play gridlock well before the goal, sensible fixed-time play completes the shift. Bots are not humans: confirm by hand.
 - **Tuning**: entry/exit data and demand curves in the level JSON; rewards, multiplier range and congestion thresholds, incident duration and gridlock timer in `data/game-config.json` (levels can override). Re-run the strategy test in `tests/simulation.test.js` after tuning: bad strategies must still collapse well before a sensible one.
 
 ## Pitfalls
@@ -141,6 +149,6 @@ UI logic that matters is kept pure so it is tested headless: `tests/camera.test.
 
 ## Not implemented yet (known gaps)
 
-Levels are only bot-tuned (not hand-playtested): the fixed-time bots survive more easily than a human managing every signal, and `city_rush` / `city_crunch` end alike because the same exit (S1) is their binding constraint. Diversion slots/cooldown (2 / 20 s) are not hand-playtested. A collision-focused map and more asymmetric topologies, emergency / capacity-boost interventions, and the new HUD, world controls and minimap markers have had no browser verification. Left turns on the other maps (Mill Town has them: `lefts: true` in `generate-grid-network.mjs` adds a left movement and a per-arm `sg_<junction>_<arm>_left` group at every junction; a left shares the straight approach lane, so a left-turner held at red blocks the straight cars behind it; opposing lefts cross and conflict), obstacle types beyond collision/roadworks, visual polish of the HUD, controls and minimap (prototype styling), camera zoom, touch input, a browser-level smoke test of the Phaser presentation (the DOM/Phaser wiring is not covered by `npm test`; only the pure `view/` modules are).
+Levels are only bot-tuned (not hand-playtested): the fixed-time bots survive more easily than a human managing every signal, so the shipped utilisations may feel harder (or, for an expert, easier) in hand play. The capacity bots only cycle their fixed phases, so they cannot measure what a diversion recovers (they never green a detour's lights). Diversion slots/cooldown (2 / 20 s) are not hand-playtested. A collision-focused map and more asymmetric topologies, emergency / capacity-boost interventions, and the new HUD, world controls and minimap markers have had no browser verification. Left turns on network_01/02/03 (Mill Town and the three city maps have them; on the city maps no entry route uses a left, since lefts from the west and north entries cannot reach the south exits, so the lefts serve signal control and diversion detours: `lefts: true` in `generate-grid-network.mjs` adds a left movement and a per-arm `sg_<junction>_<arm>_left` group at every junction; a left shares the straight approach lane, so a left-turner held at red blocks the straight cars behind it; opposing lefts cross and conflict), obstacle types beyond collision/roadworks, visual polish of the HUD, controls and minimap (prototype styling), camera zoom, touch input, a browser-level smoke test of the Phaser presentation (the DOM/Phaser wiring is not covered by `npm test`; only the pure `view/` modules are).
 
 `network_02` is the first multi-junction level: a lane between two junctions is both the exit of one and the approach of the next, and carries both its straight and right-turn movements, so a right-turner waiting on a red turn group can hold up traffic behind it.

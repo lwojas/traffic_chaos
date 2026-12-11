@@ -21,23 +21,23 @@
     "shift": [
       {
         "time": 0,
-        "rate": 0.07
+        "rate": 0.055
       },
       {
         "time": 60,
-        "rate": 0.11
+        "rate": 0.087
       },
       {
         "time": 180,
-        "rate": 0.15
+        "rate": 0.119
       },
       {
         "time": 360,
-        "rate": 0.19
+        "rate": 0.15
       },
       {
         "time": 540,
-        "rate": 0.22
+        "rate": 0.174
       }
     ]
   },
@@ -1025,6 +1025,13 @@
           "signalGroup": "sg_j_0_0_ns_turn"
         },
         {
+          "id": "mv_j_0_0_n_left",
+          "from": "lane_j_0_0_n_in_0",
+          "to": "link_j_0_0_j_0_1",
+          "turn": "left",
+          "signalGroup": "sg_j_0_0_n_left"
+        },
+        {
           "id": "mv_j_0_0_s_straight",
           "from": "link_j_1_0_j_0_0",
           "to": "lane_j_0_0_n_out",
@@ -1037,6 +1044,13 @@
           "to": "link_j_0_0_j_0_1",
           "turn": "right",
           "signalGroup": "sg_j_0_0_ns_turn"
+        },
+        {
+          "id": "mv_j_0_0_s_left",
+          "from": "link_j_1_0_j_0_0",
+          "to": "lane_j_0_0_w_out",
+          "turn": "left",
+          "signalGroup": "sg_j_0_0_s_left"
         },
         {
           "id": "mv_j_0_0_e_straight",
@@ -1053,6 +1067,13 @@
           "signalGroup": "sg_j_0_0_ew_turn"
         },
         {
+          "id": "mv_j_0_0_e_left",
+          "from": "link_j_0_1_j_0_0",
+          "to": "link_j_0_0_j_1_0",
+          "turn": "left",
+          "signalGroup": "sg_j_0_0_e_left"
+        },
+        {
           "id": "mv_j_0_0_w_straight",
           "from": "lane_j_0_0_w_in_0",
           "to": "link_j_0_0_j_0_1",
@@ -1065,6 +1086,13 @@
           "to": "link_j_0_0_j_1_0",
           "turn": "right",
           "signalGroup": "sg_j_0_0_ew_turn"
+        },
+        {
+          "id": "mv_j_0_0_w_left",
+          "from": "lane_j_0_0_w_in_0",
+          "to": "lane_j_0_0_n_out",
+          "turn": "left",
+          "signalGroup": "sg_j_0_0_w_left"
         }
       ]
     },
@@ -1092,6 +1120,13 @@
           "signalGroup": "sg_j_0_1_ns_turn"
         },
         {
+          "id": "mv_j_0_1_n_left",
+          "from": "lane_j_0_1_n_in_0",
+          "to": "link_j_0_1_j_0_2",
+          "turn": "left",
+          "signalGroup": "sg_j_0_1_n_left"
+        },
+        {
           "id": "mv_j_0_1_s_straight",
           "from": "link_j_1_1_j_0_1",
           "to": "lane_j_0_1_n_out",
@@ -1104,6 +1139,13 @@
           "to": "link_j_0_1_j_0_2",
           "turn": "right",
           "signalGroup": "sg_j_0_1_ns_turn"
+        },
+        {
+          "id": "mv_j_0_1_s_left",
+          "from": "link_j_1_1_j_0_1",
+          "to": "link_j_0_1_j_0_0",
+          "turn": "left",
+          "signalGroup": "sg_j_0_1_s_left"
         },
         {
           "id": "mv_j_0_1_e_straight",
@@ -1120,6 +1162,13 @@
           "signalGroup": "sg_j_0_1_ew_turn"
         },
         {
+          "id": "mv_j_0_1_e_left",
+          "from": "link_j_0_2_j_0_1",
+          "to": "link_j_0_1_j_1_1",
+          "turn": "left",
+          "signalGroup": "sg_j_0_1_e_left"
+        },
+        {
           "id": "mv_j_0_1_w_straight",
           "from": "link_j_0_0_j_0_1",
           "to": "link_j_0_1_j_0_2",
@@ -1132,6 +1181,13 @@
           "to": "link_j_0_1_j_1_1",
           "turn": "right",
           "signalGroup": "sg_j_0_1_ew_turn"
+        },
+        {
+          "id": "mv_j_0_1_w_left",
+          "from": "link_j_0_0_j_0_1",
+          "to": "lane_j_0_1_n_out",
+          "turn": "left",
+          "signalGroup": "sg_j_0_1_w_left"
         }
       ]
     },
@@ -1159,6 +1215,13 @@
           "signalGroup": "sg_j_0_2_ns_turn"
         },
         {
+          "id": "mv_j_0_2_n_left",
+          "from": "lane_j_0_2_n_in_0",
+          "to": "lane_j_0_2_e_out",
+          "turn": "left",
+          "signalGroup": "sg_j_0_2_n_left"
+        },
+        {
           "id": "mv_j_0_2_s_straight",
           "from": "link_j_1_2_j_0_2",
           "to": "lane_j_0_2_n_out",
@@ -1171,6 +1234,13 @@
           "to": "lane_j_0_2_e_out",
           "turn": "right",
           "signalGroup": "sg_j_0_2_ns_turn"
+        },
+        {
+          "id": "mv_j_0_2_s_left",
+          "from": "link_j_1_2_j_0_2",
+          "to": "link_j_0_2_j_0_1",
+          "turn": "left",
+          "signalGroup": "sg_j_0_2_s_left"
         },
         {
           "id": "mv_j_0_2_e_straight",
@@ -1187,6 +1257,13 @@
           "signalGroup": "sg_j_0_2_ew_turn"
         },
         {
+          "id": "mv_j_0_2_e_left",
+          "from": "lane_j_0_2_e_in_0",
+          "to": "link_j_0_2_j_1_2",
+          "turn": "left",
+          "signalGroup": "sg_j_0_2_e_left"
+        },
+        {
           "id": "mv_j_0_2_w_straight",
           "from": "link_j_0_1_j_0_2",
           "to": "lane_j_0_2_e_out",
@@ -1199,6 +1276,13 @@
           "to": "link_j_0_2_j_1_2",
           "turn": "right",
           "signalGroup": "sg_j_0_2_ew_turn"
+        },
+        {
+          "id": "mv_j_0_2_w_left",
+          "from": "link_j_0_1_j_0_2",
+          "to": "lane_j_0_2_n_out",
+          "turn": "left",
+          "signalGroup": "sg_j_0_2_w_left"
         }
       ]
     },
@@ -1226,6 +1310,13 @@
           "signalGroup": "sg_j_1_0_ns_turn"
         },
         {
+          "id": "mv_j_1_0_n_left",
+          "from": "link_j_0_0_j_1_0",
+          "to": "link_j_1_0_j_1_1",
+          "turn": "left",
+          "signalGroup": "sg_j_1_0_n_left"
+        },
+        {
           "id": "mv_j_1_0_s_straight",
           "from": "lane_j_1_0_s_in_0",
           "to": "link_j_1_0_j_0_0",
@@ -1238,6 +1329,13 @@
           "to": "link_j_1_0_j_1_1",
           "turn": "right",
           "signalGroup": "sg_j_1_0_ns_turn"
+        },
+        {
+          "id": "mv_j_1_0_s_left",
+          "from": "lane_j_1_0_s_in_0",
+          "to": "lane_j_1_0_w_out",
+          "turn": "left",
+          "signalGroup": "sg_j_1_0_s_left"
         },
         {
           "id": "mv_j_1_0_e_straight",
@@ -1254,6 +1352,13 @@
           "signalGroup": "sg_j_1_0_ew_turn"
         },
         {
+          "id": "mv_j_1_0_e_left",
+          "from": "link_j_1_1_j_1_0",
+          "to": "lane_j_1_0_s_out",
+          "turn": "left",
+          "signalGroup": "sg_j_1_0_e_left"
+        },
+        {
           "id": "mv_j_1_0_w_straight",
           "from": "lane_j_1_0_w_in_0",
           "to": "link_j_1_0_j_1_1",
@@ -1266,6 +1371,13 @@
           "to": "lane_j_1_0_s_out",
           "turn": "right",
           "signalGroup": "sg_j_1_0_ew_turn"
+        },
+        {
+          "id": "mv_j_1_0_w_left",
+          "from": "lane_j_1_0_w_in_0",
+          "to": "link_j_1_0_j_0_0",
+          "turn": "left",
+          "signalGroup": "sg_j_1_0_w_left"
         }
       ]
     },
@@ -1293,6 +1405,13 @@
           "signalGroup": "sg_j_1_1_ns_turn"
         },
         {
+          "id": "mv_j_1_1_n_left",
+          "from": "link_j_0_1_j_1_1",
+          "to": "link_j_1_1_j_1_2",
+          "turn": "left",
+          "signalGroup": "sg_j_1_1_n_left"
+        },
+        {
           "id": "mv_j_1_1_s_straight",
           "from": "lane_j_1_1_s_in_0",
           "to": "link_j_1_1_j_0_1",
@@ -1305,6 +1424,13 @@
           "to": "link_j_1_1_j_1_2",
           "turn": "right",
           "signalGroup": "sg_j_1_1_ns_turn"
+        },
+        {
+          "id": "mv_j_1_1_s_left",
+          "from": "lane_j_1_1_s_in_0",
+          "to": "link_j_1_1_j_1_0",
+          "turn": "left",
+          "signalGroup": "sg_j_1_1_s_left"
         },
         {
           "id": "mv_j_1_1_e_straight",
@@ -1321,6 +1447,13 @@
           "signalGroup": "sg_j_1_1_ew_turn"
         },
         {
+          "id": "mv_j_1_1_e_left",
+          "from": "link_j_1_2_j_1_1",
+          "to": "lane_j_1_1_s_out",
+          "turn": "left",
+          "signalGroup": "sg_j_1_1_e_left"
+        },
+        {
           "id": "mv_j_1_1_w_straight",
           "from": "link_j_1_0_j_1_1",
           "to": "link_j_1_1_j_1_2",
@@ -1333,6 +1466,13 @@
           "to": "lane_j_1_1_s_out",
           "turn": "right",
           "signalGroup": "sg_j_1_1_ew_turn"
+        },
+        {
+          "id": "mv_j_1_1_w_left",
+          "from": "link_j_1_0_j_1_1",
+          "to": "link_j_1_1_j_0_1",
+          "turn": "left",
+          "signalGroup": "sg_j_1_1_w_left"
         }
       ]
     },
@@ -1360,6 +1500,13 @@
           "signalGroup": "sg_j_1_2_ns_turn"
         },
         {
+          "id": "mv_j_1_2_n_left",
+          "from": "link_j_0_2_j_1_2",
+          "to": "lane_j_1_2_e_out",
+          "turn": "left",
+          "signalGroup": "sg_j_1_2_n_left"
+        },
+        {
           "id": "mv_j_1_2_s_straight",
           "from": "lane_j_1_2_s_in_0",
           "to": "link_j_1_2_j_0_2",
@@ -1372,6 +1519,13 @@
           "to": "lane_j_1_2_e_out",
           "turn": "right",
           "signalGroup": "sg_j_1_2_ns_turn"
+        },
+        {
+          "id": "mv_j_1_2_s_left",
+          "from": "lane_j_1_2_s_in_0",
+          "to": "link_j_1_2_j_1_1",
+          "turn": "left",
+          "signalGroup": "sg_j_1_2_s_left"
         },
         {
           "id": "mv_j_1_2_e_straight",
@@ -1388,6 +1542,13 @@
           "signalGroup": "sg_j_1_2_ew_turn"
         },
         {
+          "id": "mv_j_1_2_e_left",
+          "from": "lane_j_1_2_e_in_0",
+          "to": "lane_j_1_2_s_out",
+          "turn": "left",
+          "signalGroup": "sg_j_1_2_e_left"
+        },
+        {
           "id": "mv_j_1_2_w_straight",
           "from": "link_j_1_1_j_1_2",
           "to": "lane_j_1_2_e_out",
@@ -1400,6 +1561,13 @@
           "to": "lane_j_1_2_s_out",
           "turn": "right",
           "signalGroup": "sg_j_1_2_ew_turn"
+        },
+        {
+          "id": "mv_j_1_2_w_left",
+          "from": "link_j_1_1_j_1_2",
+          "to": "link_j_1_2_j_0_2",
+          "turn": "left",
+          "signalGroup": "sg_j_1_2_w_left"
         }
       ]
     }
@@ -1430,6 +1598,30 @@
       "initial": "red"
     },
     {
+      "id": "sg_j_0_0_n_left",
+      "junction": "j_0_0",
+      "label": "A1 N LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_0_s_left",
+      "junction": "j_0_0",
+      "label": "A1 S LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_0_e_left",
+      "junction": "j_0_0",
+      "label": "A1 E LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_0_w_left",
+      "junction": "j_0_0",
+      "label": "A1 W LEFT",
+      "initial": "red"
+    },
+    {
       "id": "sg_j_0_1_ns_straight",
       "junction": "j_0_1",
       "label": "A2 NS STRAIGHT",
@@ -1451,6 +1643,30 @@
       "id": "sg_j_0_1_ew_turn",
       "junction": "j_0_1",
       "label": "A2 EW TURN",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_1_n_left",
+      "junction": "j_0_1",
+      "label": "A2 N LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_1_s_left",
+      "junction": "j_0_1",
+      "label": "A2 S LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_1_e_left",
+      "junction": "j_0_1",
+      "label": "A2 E LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_1_w_left",
+      "junction": "j_0_1",
+      "label": "A2 W LEFT",
       "initial": "red"
     },
     {
@@ -1478,6 +1694,30 @@
       "initial": "red"
     },
     {
+      "id": "sg_j_0_2_n_left",
+      "junction": "j_0_2",
+      "label": "A3 N LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_2_s_left",
+      "junction": "j_0_2",
+      "label": "A3 S LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_2_e_left",
+      "junction": "j_0_2",
+      "label": "A3 E LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_0_2_w_left",
+      "junction": "j_0_2",
+      "label": "A3 W LEFT",
+      "initial": "red"
+    },
+    {
       "id": "sg_j_1_0_ns_straight",
       "junction": "j_1_0",
       "label": "B1 NS STRAIGHT",
@@ -1499,6 +1739,30 @@
       "id": "sg_j_1_0_ew_turn",
       "junction": "j_1_0",
       "label": "B1 EW TURN",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_0_n_left",
+      "junction": "j_1_0",
+      "label": "B1 N LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_0_s_left",
+      "junction": "j_1_0",
+      "label": "B1 S LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_0_e_left",
+      "junction": "j_1_0",
+      "label": "B1 E LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_0_w_left",
+      "junction": "j_1_0",
+      "label": "B1 W LEFT",
       "initial": "red"
     },
     {
@@ -1526,6 +1790,30 @@
       "initial": "red"
     },
     {
+      "id": "sg_j_1_1_n_left",
+      "junction": "j_1_1",
+      "label": "B2 N LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_1_s_left",
+      "junction": "j_1_1",
+      "label": "B2 S LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_1_e_left",
+      "junction": "j_1_1",
+      "label": "B2 E LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_1_w_left",
+      "junction": "j_1_1",
+      "label": "B2 W LEFT",
+      "initial": "red"
+    },
+    {
       "id": "sg_j_1_2_ns_straight",
       "junction": "j_1_2",
       "label": "B3 NS STRAIGHT",
@@ -1547,6 +1835,30 @@
       "id": "sg_j_1_2_ew_turn",
       "junction": "j_1_2",
       "label": "B3 EW TURN",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_2_n_left",
+      "junction": "j_1_2",
+      "label": "B3 N LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_2_s_left",
+      "junction": "j_1_2",
+      "label": "B3 S LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_2_e_left",
+      "junction": "j_1_2",
+      "label": "B3 E LEFT",
+      "initial": "red"
+    },
+    {
+      "id": "sg_j_1_2_w_left",
+      "junction": "j_1_2",
+      "label": "B3 W LEFT",
       "initial": "red"
     }
   ],
@@ -2072,7 +2384,7 @@
   },
   "progression": {
     "order": 3,
-    "blurb": "Four entries, still three exits. Demand starts to outrun what the exits can take.",
+    "blurb": "Four entries, still three exits. Demand runs close to what the exits can take.",
     "teaches": [
       "triage",
       "downstream pressure"
